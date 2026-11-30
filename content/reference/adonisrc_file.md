@@ -37,7 +37,7 @@ console.log(app.rcFile)
 
 The `directories` object maps logical directory names to their filesystem paths. Scaffolding commands use these mappings to determine where to place generated files.
 
-If you rename directories in your project structure, update the corresponding paths here so that commands like `node ace make:controller` continue to work correctly.
+If you rename directories in your project structure, update the corresponding paths here so that commands like `node ace make:controller` continue to work correctly. The barrel files of the `indexEntities()` hook also read the `httpControllers`, `events`, `listeners`, and `transformers` directories from here. See [Barrel files](../guides/concepts/barrel_files.md#source-directories).
 
 ```ts title="adonisrc.ts"
 {

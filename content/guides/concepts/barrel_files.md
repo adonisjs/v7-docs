@@ -9,6 +9,7 @@ This guide covers barrel files in AdonisJS and how they reduce import clutter in
 - What barrel files are and where they're stored
 - Why they exist (reducing import clutter)
 - How auto-generation works
+- Which directories they read
 - How to disable them if needed
 
 ## Overview
@@ -100,6 +101,59 @@ The `.adonisjs` directory contains auto-generated files managed by the framework
 :::tip
 You should commit the `.adonisjs` directory to version control. These files are required for TypeScript to resolve imports like `#generated/controllers`, and without them your production builds and CI pipelines will fail.
 :::
+
+### Source directories
+
+Each barrel file reads its source files from a directory of the `directories` object in your `adonisrc.ts` file. The controllers barrel file reads the `httpControllers` directory, and the events, listeners, and transformers barrel files read the `events`, `listeners`, and `transformers` directories. This keeps a single place for your folder layout, so the barrel files and commands like `node ace make:controller` always agree.
+
+When you move your controllers to another folder, update the `directories` object and the barrel file will follow it.
+
+```ts title="adonisrc.ts"
+import { defineConfig } from '@adonisjs/core/app'
+import { indexEntities } from '@adonisjs/core/generators'
+
+export default defineConfig({
+  directories: {
+    httpControllers: 'src/http/controllers', // [!code highlight]
+  },
+
+  hooks: {
+    init: [indexEntities()],
+  },
+})
+```
+
+:::tip
+The barrel file imports each controller using the `#controllers` alias. You must also point the `#controllers/*` subpath import of your `package.json` file to the new directory, otherwise TypeScript cannot resolve the imports of the barrel file.
+
+```json title="package.json"
+{
+  "imports": {
+    "#controllers/*": "./src/http/controllers/*.js"
+  }
+}
+```
+:::
+
+To read a barrel file from a directory other than the one in `directories`, pass the `source` option to `indexEntities`. The `source` option takes precedence over the `directories` object.
+
+```ts title="adonisrc.ts"
+import { defineConfig } from '@adonisjs/core/app'
+import { indexEntities } from '@adonisjs/core/generators'
+
+export default defineConfig({
+  hooks: {
+    init: [
+      indexEntities({
+        controllers: {
+          // [!code highlight]
+          source: 'modules/http',
+        },
+      }),
+    ],
+  },
+})
+```
 
 ## Performance and lazy loading
 
