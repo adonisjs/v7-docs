@@ -123,7 +123,6 @@ export default defineConfig({
 })
 ```
 
-:::tip
 The barrel file imports each controller using the `#controllers` alias. You must also point the `#controllers/*` subpath import of your `package.json` file to the new directory, otherwise TypeScript cannot resolve the imports of the barrel file.
 
 ```json title="package.json"
@@ -133,7 +132,6 @@ The barrel file imports each controller using the `#controllers` alias. You must
   }
 }
 ```
-:::
 
 To read a barrel file from a directory other than the one in `directories`, pass the `source` option to `indexEntities`. The `source` option takes precedence over the `directories` object.
 
