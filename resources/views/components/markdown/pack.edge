@@ -1,15 +1,15 @@
 {{--
   The AdonisJS Plus banner of a docs page: `:::pack{name="<banner>"}`.
-  The text, the link text and the URL of each banner come from
+  The label, the text, the link text and the URL of each banner come from
   "content/plus_banners/db.json".
 --}}
 @let(banner = plusBanners.findByName(name))
-<aside class="relative mt-13 mb-6 ml-9" aria-label="AdonisJS Plus">
-  <div class="absolute -left-11.5 -top-12 z-2 w-24 h-[109px]">
+<aside class="relative mt-8 mb-6 ml-5" aria-label="AdonisJS Plus">
+  <div class="absolute -left-5 -top-6 z-2 w-[46px] h-[50px]">
     <svg
-      viewBox="0 0 120 136"
-      width="96"
-      height="109"
+      viewBox="0 0 124 136"
+      width="46"
+      height="50"
       role="img"
       aria-label="Owl mascot holding a pointer"
     >
@@ -61,15 +61,15 @@
     </svg>
   </div>
   <div
-    class="bg-white dark:bg-woodsmoke-900 border border-gray-200 dark:border-woodsmoke-800 rounded-[40px_60px_46px_64px/56px_38px_62px_44px] pt-9 pr-10 pb-7 pl-15"
+    class="bg-white dark:bg-woodsmoke-900 border border-gray-200 dark:border-woodsmoke-800 rounded-[24px_36px_28px_38px/34px_24px_38px_28px] pt-6 pr-6 pb-5 pl-9"
   >
     <span
       class="inline-block bg-gray-200 dark:bg-woodsmoke-800 text-gray-800 dark:text-woodsmoke-50 px-3 py-1 -rotate-2 rounded-[3px_7px_4px_8px] font-semibold text-[13px] tracking-[0.08em]"
     >
-      SHORTCUT!
+      {{ banner.label }}
     </span>
     <p
-      class="mt-3.5 mb-0! text-16 leading-[29px] tracking-[0.01em] text-gray-700 dark:text-woodsmoke-100"
+      class="mt-3 mb-0! text-16 leading-[29px] tracking-[0.01em] text-gray-700 dark:text-woodsmoke-100"
     >
       {{ banner.text }}
       <a

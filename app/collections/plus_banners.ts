@@ -5,8 +5,8 @@ import { loaders } from '@adonisjs/content/loaders'
 
 /**
  * The AdonisJS Plus banners that a docs page shows with the
- * `:::pack{name="<banner>"}` directive. Each banner has its text, its
- * link text and its URL here, so that no page repeats them.
+ * `:::pack{name="<banner>"}` directive. Each banner has its label, its
+ * text, its link text and its URL here, so that no page repeats them.
  */
 export const plusBanners = Collection.create({
   cache: app.inProduction,
@@ -14,6 +14,7 @@ export const plusBanners = Collection.create({
   schema: vine.array(
     vine.object({
       name: vine.string(),
+      label: vine.string(),
       text: vine.string(),
       linkText: vine.string(),
       url: vine.string().url(),
