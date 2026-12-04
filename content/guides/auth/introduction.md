@@ -36,6 +36,9 @@ Looking for a complete authentication system? [AdonisJS Kit](https://plus.adonis
 
 :::
 
+:::pack{name="auth"}
+:::
+
 ## Choosing an auth guard
 
 AdonisJS ships with three built-in guards. Use the table below to determine which guard fits your application.

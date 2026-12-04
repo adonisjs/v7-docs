@@ -1,0 +1,83 @@
+{{--
+  The AdonisJS Plus banner of a docs page: `:::pack{name="<banner>"}`.
+  The text, the link text and the URL of each banner come from
+  "content/plus_banners/db.json".
+--}}
+@let(banner = plusBanners.findByName(name))
+<aside class="relative mt-13 mb-6 ml-9" aria-label="AdonisJS Plus">
+  <div class="absolute -left-11.5 -top-12 z-2 w-24 h-[109px]">
+    <svg
+      viewBox="0 0 120 136"
+      width="96"
+      height="109"
+      role="img"
+      aria-label="Owl mascot holding a pointer"
+    >
+      <line
+        x1="96"
+        y1="84"
+        x2="122"
+        y2="44"
+        class="stroke-woodsmoke-400 dark:stroke-woodsmoke-300"
+        stroke-width="3.5"
+        stroke-linecap="round"
+      />
+      <polygon points="22,30 30,4 44,24" class="fill-indigo-600" />
+      <polygon points="98,30 90,4 76,24" class="fill-indigo-600" />
+      <ellipse cx="60" cy="76" rx="44" ry="52" class="fill-indigo-500" />
+      <ellipse cx="60" cy="96" rx="27" ry="28" class="fill-indigo-100" />
+      <path
+        d="M44 92 q4 4 8 0 M56 100 q4 4 8 0 M68 92 q4 4 8 0"
+        class="stroke-indigo-300"
+        stroke-width="2"
+        fill="none"
+        stroke-linecap="round"
+      />
+      <circle cx="42" cy="56" r="17" class="fill-white" />
+      <circle cx="78" cy="56" r="17" class="fill-white" />
+      <circle cx="45" cy="57" r="8" class="fill-woodsmoke-900" />
+      <circle cx="75" cy="57" r="8" class="fill-woodsmoke-900" />
+      <circle cx="48" cy="54" r="2.6" class="fill-white" />
+      <circle cx="78" cy="54" r="2.6" class="fill-white" />
+      <polygon points="54,70 66,70 60,81" class="fill-amber-500" />
+      <ellipse
+        cx="96"
+        cy="84"
+        rx="9"
+        ry="16"
+        transform="rotate(35 96 84)"
+        class="fill-indigo-600"
+      />
+      <ellipse
+        cx="22"
+        cy="86"
+        rx="8"
+        ry="18"
+        transform="rotate(12 22 86)"
+        class="fill-indigo-600"
+      />
+      <ellipse cx="48" cy="128" rx="8" ry="4" class="fill-amber-500" />
+      <ellipse cx="72" cy="128" rx="8" ry="4" class="fill-amber-500" />
+    </svg>
+  </div>
+  <div
+    class="bg-white dark:bg-woodsmoke-900 border border-gray-200 dark:border-woodsmoke-800 rounded-[40px_60px_46px_64px/56px_38px_62px_44px] pt-9 pr-10 pb-7 pl-15"
+  >
+    <span
+      class="inline-block bg-gray-200 dark:bg-woodsmoke-800 text-gray-800 dark:text-woodsmoke-50 px-3 py-1 -rotate-2 rounded-[3px_7px_4px_8px] font-semibold text-[13px] tracking-[0.08em]"
+    >
+      SHORTCUT!
+    </span>
+    <p
+      class="mt-3.5 mb-0! text-16 leading-[29px] tracking-[0.01em] text-gray-700 dark:text-woodsmoke-100"
+    >
+      {{ banner.text }}
+      <a
+        href="{{ banner.url }}"
+        class="font-medium underline underline-offset-3 text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+      >
+        {{ banner.linkText }}
+      </a>
+    </p>
+  </div>
+</aside>
