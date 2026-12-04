@@ -1,0 +1,32 @@
+[
+  {
+    "name": "auth",
+    "text": "Don't want to build sign up, email verification, password reset and account settings by hand? AdonisJS Plus has a feature pack for each, with the edge cases handled. Your agent applies them, and the code is yours.",
+    "linkText": "Explore feature packs →",
+    "url": "https://plus.adonisjs.com/feature-packs"
+  },
+  {
+    "name": "social-auth",
+    "text": "Ally handles the OAuth flow for you. Linking the user to an account without opening the door to account takeovers is the hard part. The Social auth pack of AdonisJS Plus does it for you.",
+    "linkText": "Explore feature packs →",
+    "url": "https://plus.adonisjs.com/feature-packs"
+  },
+  {
+    "name": "login",
+    "text": "Want users to sign in with a fingerprint, or confirm it's them with an authenticator code? The Passkeys and Two-factor packs from AdonisJS Plus add both to your login.",
+    "linkText": "Explore feature packs →",
+    "url": "https://plus.adonisjs.com/feature-packs"
+  },
+  {
+    "name": "workspaces",
+    "text": "Building an app where people work in teams? The Workspaces pack from AdonisJS Plus gives you teams, roles and email invites, and each team sees only its own data.",
+    "linkText": "Explore feature packs →",
+    "url": "https://plus.adonisjs.com/feature-packs"
+  },
+  {
+    "name": "flow",
+    "text": "Writing code with Claude Code, Codex or Cursor? Flow from AdonisJS Plus teaches your agent how AdonisJS apps are written, and reviews each pull request before you merge it.",
+    "linkText": "Explore Flow →",
+    "url": "https://plus.adonisjs.com/flow"
+  }
+]

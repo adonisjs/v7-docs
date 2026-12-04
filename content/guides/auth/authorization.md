@@ -17,6 +17,9 @@ Authorization determines what authenticated users are allowed to do in your appl
 
 Instead of scattering authorization checks throughout your codebase, Bouncer encourages you to extract them into dedicated locations. This keeps your authorization logic centralized, reusable, and testable.
 
+:::pack{name="workspaces"}
+:::
+
 ## Installation
 
 Install and configure Bouncer using the following command.

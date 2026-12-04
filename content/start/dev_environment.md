@@ -56,6 +56,9 @@ links:
 Full syntax highlighting and basic autocomplete for Edge template files.
 :::
 
+:::pack{name="flow"}
+:::
+
 ## TypeScript setup
 
 TypeScript is a first-class citizen in AdonisJS. Every application is created and runs using TypeScript by default, with all configuration handled automatically. Understanding how TypeScript works in development versus production, and the required compiler options, helps you make informed decisions about deployment and tooling.

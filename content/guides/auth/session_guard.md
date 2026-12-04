@@ -79,6 +79,9 @@ export default class SessionController {
 
 The `auth.use('web')` method returns the guard instance configured under the name `web` in your `config/auth.ts` file.
 
+:::pack{name="login"}
+:::
+
 ## Logging out
 
 Use the `auth.use('web').logout()` method to destroy the user's session. If the user has an active remember me token, it will also be deleted.

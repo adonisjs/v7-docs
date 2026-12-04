@@ -21,6 +21,9 @@ AdonisJS provides the `@adonisjs/ally` package for social authentication. Ally h
 
 Ally does not store users or tokens in your database. It handles the OAuth flow and returns user information, which you then use to create or find a user in your database and log them in using an [auth guard](./introduction.md).
 
+:::pack{name="social-auth"}
+:::
+
 ## Installation
 
 Install and configure the package using the `add` command:

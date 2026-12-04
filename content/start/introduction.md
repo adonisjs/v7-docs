@@ -9,6 +9,9 @@ AdonisJS is a **backend-first, type-safe framework** for building web applicatio
 
 Each AdonisJS application is written in TypeScript, runs in ESM mode, and offers end-to-end type safety across the entire stack.
 
+:::pack{name="flow"}
+:::
+
 ## Who is AdonisJS for?
 
 AdonisJS is designed for developers building production web applications who need more structure than Express but less ceremony than enterprise frameworks. If you're building REST APIs, server-rendered applications, or full-stack web apps, and you value conventions over configuration, AdonisJS will feel natural.

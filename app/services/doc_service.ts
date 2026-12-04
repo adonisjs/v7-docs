@@ -4,6 +4,7 @@ import { findDoc, resolveAsset, resolveLink } from '#collections/docs'
 import { adonisJsReleases } from '#collections/releases'
 import { ossStats } from '#collections/oss_stats'
 import { featuredSponsors } from '#collections/featured_sponsors'
+import { plusBanners } from '#collections/plus_banners'
 import env from '#start/env'
 
 export class DocService {
@@ -22,6 +23,7 @@ export class DocService {
         releaseBlocks: releases.groupedByMonth(),
         ossStats: await ossStats.load(),
         featuredSponsors: await featuredSponsors.load(),
+        plusBanners: await plusBanners.load(),
         ...doc,
         permalink,
       })
