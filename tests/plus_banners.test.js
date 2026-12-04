@@ -24,6 +24,19 @@ function escapeHtml(value) {
   return value.replaceAll('&', '&amp;').replaceAll("'", '&#x27;').replaceAll('"', '&quot;')
 }
 
+test('the flow banner has the label "AI", and each other banner has "SHORTCUT!"', () => {
+  assert.deepEqual(
+    banners.map((banner) => [banner.name, banner.label]),
+    [
+      ['auth', 'SHORTCUT!'],
+      ['social-auth', 'SHORTCUT!'],
+      ['login', 'SHORTCUT!'],
+      ['workspaces', 'SHORTCUT!'],
+      ['flow', 'AI'],
+    ]
+  )
+})
+
 test('the list has the five banners, each linked to its offer on plus.adonisjs.com', () => {
   assert.deepEqual(
     banners.map((banner) => [banner.name, banner.url]),
@@ -50,7 +63,7 @@ test('each page shows its banner once, right before the next heading', () => {
   }
 })
 
-test('the directive renders the text, the link text and the URL of the banner from the list', async () => {
+test('the directive renders the label, the text, the link text and the URL of the banner from the list', async () => {
   const edge = new Edge()
   edge.mount(`${root}resources/views`)
 
@@ -62,7 +75,7 @@ test('the directive renders the text, the link text and the URL of the banner fr
       },
     })
 
-    assert.ok(html.includes('SHORTCUT!'), banner.name)
+    assert.match(html, new RegExp(`>\\s*${banner.label}\\s*</span>`), banner.name)
     assert.ok(html.includes(escapeHtml(banner.text)), banner.name)
     assert.ok(html.includes(`href="${banner.url}"`), banner.name)
     assert.match(html, new RegExp(`>\\s*${banner.linkText}\\s*</a>`), banner.name)
