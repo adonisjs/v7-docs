@@ -55,6 +55,11 @@
         "contentPath": "./deployment.md"
       },
       {
+        "title": "Deploying with Encore",
+        "permalink": "deploying-with-encore",
+        "contentPath": "./deploy_with_encore.md"
+      },
+      {
         "title": "FAQs",
         "permalink": "faqs",
         "oldUrls": ["guides/preface/faqs"],
