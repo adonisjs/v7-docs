@@ -22,6 +22,16 @@ Infrastructure dependencies such as databases, queues and storage buckets are de
 
 Your existing routes, controllers, middleware, Lucid models and migrations stay as they are. Adding Encore takes three small JSON files, a few `package.json` scripts and changes to `bin/server.ts`, `start/env.ts` and your database configuration.
 
+:::tip
+Starting a new project? The [`typescript-adonisjs` template](https://github.com/encoredev/examples/tree/main/services/typescript-adonisjs) creates an AdonisJS API service with this setup already in place.
+
+```sh
+encore app new my-app
+cd my-app
+encore service new backend -t typescript-adonisjs
+```
+:::
+
 ## Installation
 
 Install the Encore CLI with Homebrew, or follow the [installation guide](https://encore.dev/docs/install) for other platforms. Local databases run in Docker, so make sure Docker is installed and running.
