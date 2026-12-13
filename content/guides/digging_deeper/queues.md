@@ -962,7 +962,7 @@ You must start the worker as a separate process alongside your web server. Jobs 
 In production, use a process manager like [PM2](https://pm2.keymetrics.io/) or a container orchestrator to keep the worker running and restart it on failure.
 :::
 
-When the worker cannot start, the command prints the reason and exits with status `1`. This happens when you combine `--queue` with `--all-queues`, pass an `--adapter` that is not configured, pass a `--concurrency` that is not a positive integer, or set an invalid option in the `worker` config. Your process manager sees the failure instead of a worker that never processes jobs.
+When the worker cannot start, the command prints the reason and exits with status `1`. This happens when you combine `--queue` with `--all-queues`, pass an `--adapter` that is not configured, pass a `--concurrency` that is not a positive integer, set an invalid option in the `worker` config, or when a job file fails to load because it throws on import or has a syntax error. Any other error before the worker starts, such as two routes with the same name, also exits with status `1`. Your process manager sees the failure instead of a worker that never processes jobs.
 
 When the worker receives `SIGTERM` or `SIGINT`, it stops picking up new jobs and waits for every running job to finish before it closes the Redis and database connections. Your process manager can stop a worker during a deploy without a job running twice. Configure the stop timeout of your process manager to be longer than your slowest job, otherwise it kills the worker before the jobs finish.
 
