@@ -349,6 +349,11 @@
         "contentPath": "./digging_deeper/server_sent_events.md"
       },
       {
+        "title": "WebSockets",
+        "permalink": "guides/digging-deeper/websockets",
+        "contentPath": "./digging_deeper/websockets.md"
+      },
+      {
         "title": "OpenTelemetry",
         "permalink": "guides/digging-deeper/opentelemetry",
         "contentPath": "./digging_deeper/opentelemetry.md"
