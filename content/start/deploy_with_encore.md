@@ -34,7 +34,7 @@ encore service new backend -t typescript-adonisjs
 
 ## Installation
 
-Install the Encore CLI with Homebrew, or follow the [installation guide](https://encore.dev/docs/install) for other platforms. Local databases run in Docker, so make sure Docker is installed and running.
+Install the Encore CLI with Homebrew, or follow the [installation guide](https://encore.dev/docs/install) for other platforms. The first time your application needs Postgres, Encore downloads and starts it locally.
 
 ```sh
 brew install encoredev/tap/encore
