@@ -23,27 +23,31 @@ Infrastructure dependencies such as databases, queues and storage buckets are de
 Your existing routes, controllers, middleware, Lucid models and migrations stay as they are. Adding Encore takes three small JSON files, a few `package.json` scripts and changes to `bin/server.ts`, `start/env.ts` and your database configuration.
 
 :::tip
-Starting a new project? The [`typescript-adonisjs` template](https://github.com/encoredev/examples/tree/main/services/typescript-adonisjs) creates an AdonisJS API service with this setup already in place.
+Starting a new project? With [Encore CLI v2](https://encore.dev/docs/installation) and Node.js 24 or later, use the [`typescript-adonisjs` template](https://github.com/encoredev/examples/tree/cloud-sdk/services/typescript-adonisjs) to try a working API.
 
 ```sh
 encore app new my-app
 cd my-app
 encore service new backend -t typescript-adonisjs
+encore run
 ```
+
+In another terminal, run `curl http://backend.localhost:4000/backend` using the port Encore prints. Expect `{"hello":"world"}`. This template serves `/backend` through the local service proxy. Follow `backend/README.md` to expose those routes through a gateway. The rest of this guide adds Encore to an existing app instead.
 :::
 
 ## Installation
 
-Install the Encore CLI with Homebrew, or follow the [installation guide](https://encore.dev/docs/install) for other platforms. The first time your application needs Postgres, Encore downloads and starts it locally.
+Install the Encore CLI with Homebrew, or follow the [installation guide](https://encore.dev/docs/installation) for other platforms. The first time your application needs Postgres, Encore downloads and starts it locally.
 
 ```sh
 brew install encoredev/tap/encore
 ```
 
-Install the Encore SDK and the `pg` driver in your AdonisJS application:
+Start in the root of your AdonisJS Git repository. This example assumes you use Lucid with Postgres. Install the Cloud SDK and the `pg` driver, and exclude your local secrets file from Git:
 
 ```sh
-npm i @encore.dev/sdk pg
+npm i @encore.dev/sdk@2 pg
+printf '\nsecrets.user.toml\n' >> .gitignore
 ```
 
 ## Configuring the Encore app
@@ -94,13 +98,15 @@ Both `dev:encore` and `start:encore` apply your migrations before starting the s
 
 Encore passes each service the address to listen on in the `ENCORE_LISTEN_ADDR` environment variable as `host:port`, while AdonisJS reads `HOST` and `PORT`. Copy the address over at the top of `start/env.ts`, so that Ace commands such as `migration:run` see the same values as the server.
 
-Deployed environments don't have your `.env` file, so give them defaults in the same place and read the `APP_KEY` from an Encore secret. Values set in `.env` still take precedence, which keeps local development unchanged.
+Use the `api` gateway URL and an Encore secret for `APP_KEY` when those variables are absent from the process environment. Keep your existing environment validation below these defaults. Remove the `DB_*` checks when switching to the connection string below.
 
 ```ts title="start/env.ts"
 import { Env } from '@adonisjs/core/env'
 import { secret } from '@encore.dev/sdk/config'
+import { appMeta, gateway } from '@encore.dev/sdk/env'
 
 const appKey = secret('AppKey')
+const local = appMeta().environment.cloud === 'local'
 
 const addr = process.env.ENCORE_LISTEN_ADDR
 if (addr) {
@@ -108,21 +114,17 @@ if (addr) {
   process.env.PORT = addr.slice(addr.lastIndexOf(':') + 1)
 }
 
-process.env.NODE_ENV ||= 'production'
+process.env.NODE_ENV ||= local ? 'development' : 'production'
+process.env.HOST ||= '127.0.0.1'
+process.env.PORT ||= '3333'
 process.env.LOG_LEVEL ||= 'info'
-process.env.APP_URL ||= 'https://api.example.com'
+process.env.APP_URL ||= gateway('api').url
 process.env.SESSION_DRIVER ||= 'cookie'
 process.env.APP_KEY ||= appKey()
 
 export default await Env.create(new URL('../', import.meta.url), {
   // ...
 })
-```
-
-Set the secret's value for your production environments with the Encore CLI, which reads it from stdin.
-
-```sh
-node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))" | encore secret set --service app --type production AppKey
 ```
 
 ## Updating the HTTP server entrypoint
@@ -189,23 +191,26 @@ Pass the connection string through the `connectionString` property. Locally, Pos
 
 ## Running the application locally
 
-Start the app from the root of your AdonisJS application.
+If you already have a local `APP_KEY`, enter it when prompted. For a fresh development database, generate a random value with `openssl rand -hex 32`. Replacing a key can invalidate existing sessions and prevent decryption of previously encrypted values. The following command sets the key locally in `secrets.user.toml`.
 
 ```sh
+encore secret set app.AppKey
 encore run
 ```
 
 With the application and its Postgres database running locally, you can access the API through the `api` gateway at `http://api.localhost:4000` and inspect request traces, logs and database queries in the development dashboard linked in your terminal.
 
-Migrations run every time the service starts, so after adding one with `node ace make:migration`, restart `encore run` to apply it.
+Request an existing route, for example `curl -i http://api.localhost:4000/health` if you have a health check. Use the port Encore prints. If the gateway returns `404`, check the exposed path and your route in `start/routes.ts`. If startup fails, check `AppKey` and the Lucid migration output.
+
+Migrations run every time the service starts. After adding a migration with `encore exec node ace make:migration`, restart `encore run` to apply it.
 
 ## Adding more infrastructure
 
-Other resources are declared the same way. For Redis, which AdonisJS uses for caching, sessions and queues, declare a Redis database with the Encore SDK and pass its connection details to `config/redis.ts` in place of the `REDIS_*` environment variables, removing them from `start/env.ts` as well.
+If you already have `@adonisjs/redis` configured, you can also move that connection to Encore. For Redis, which AdonisJS uses for caching, sessions and queues, declare a Redis database with the Encore SDK and pass its connection details to `config/redis.ts` in place of the `REDIS_*` environment variables, removing them from `start/env.ts` as well.
 
 ```ts title="config/redis.ts"
 import { defineConfig } from '@adonisjs/redis'
-import { InferConnections } from '@adonisjs/redis/types'
+import type { InferConnections } from '@adonisjs/redis/types'
 import { Database } from '@encore.dev/sdk/storage/redis'
 
 const cache = new Database('cache')
@@ -237,17 +242,39 @@ declare module '@adonisjs/redis/types' {
 }
 ```
 
-Without options, the database behaves as a cache whose keys may be evicted, so pass `{ persistent: true }` when it backs queues or sessions. Locally it runs next to Postgres, and deployments provision ElastiCache on AWS or Memorystore on GCP. Pub/Sub, object storage and cron jobs are covered in the [Encore SDK documentation](https://encore.dev/docs/ts).
+By default, [Redis](https://encore.dev/docs/ts/primitives/redis) acts as a cache whose keys may be evicted. For queues or sessions, use `new Database('cache', { persistent: true })`. Locally Redis runs next to Postgres. Deployments provision ElastiCache on AWS or Memorystore on Google Cloud. See also [Pub/Sub](https://encore.dev/docs/ts/primitives/pubsub), [object storage](https://encore.dev/docs/ts/primitives/object-storage) and [cron jobs](https://encore.dev/docs/ts/primitives/cron-jobs).
 
 ## Deploying to your own cloud
 
-Deployments go through the Encore Platform, which builds each pushed Git commit with your `build:encore` script and provisions the infrastructure in an AWS or GCP account you connect in the [Encore dashboard](https://app.encore.dev), including a managed Postgres database (RDS or Cloud SQL) and the networking and permissions around it. Log in with an Encore account, link your application and deploy a branch to an environment.
+The example above creates a new database. Your existing rows stay in the original database. Plan a data migration before switching production traffic, or [keep using infrastructure you manage separately](https://encore.dev/docs/platform/migration/from-iac).
+
+Deploying to your AWS or Google Cloud account requires [Encore Pro or Enterprise](https://encore.dev/pricing). Your provider bills you for compute, networking and managed Postgres (RDS or Cloud SQL), plus Redis if declared.
+
+Sign in and link the application. Skip the link command if it is already linked. The default flow adds an `encore` Git remote.
 
 ```sh
 encore auth login
-encore platform link --new
-encore deploy new --env production --branch main
+encore platform link
 ```
+
+Connect [AWS](https://encore.dev/docs/platform/deploy/aws) or [Google Cloud](https://encore.dev/docs/platform/deploy/gcp) in the [dashboard](https://app.encore.dev). Create a `production` environment with manual deployment. Set its key before deploying. For an existing installation, use the same production `APP_KEY` to preserve encrypted data.
+
+```sh
+encore secret set --env production app.AppKey
+```
+
+Stage any new migrations and, if you configured Redis, `config/redis.ts`. Review your changes, including your lockfile. Keep `.env` and `secrets.user.toml` out of the commit. The following commands assume npm, the default remote and a dedicated deployment branch. Check that the branch has no other deployment triggers.
+
+```sh
+git add .gitignore encore.app.json encore.gateway.json encore.service.json package.json package-lock.json bin/server.ts start/env.ts config/database.ts
+git diff --cached --stat
+git commit -m "Run AdonisJS with Encore"
+git push encore HEAD:refs/heads/adonis-deploy
+encore deploy new --env production --commit HEAD --wait
+encore env list
+```
+
+The platform runs `build:encore`, and `start:encore` applies your migrations. Repeat the local request using the `api` gateway URL for `production` and check the response.
 
 ## See also
 
